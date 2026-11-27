@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenLentic IMU/GPS dashboard</title>
+<style>
+:root{--bg:#eef3f2;--card:#fbfdfc;--ink:#10252b;--mut:#5d7378;--line:#d6e1e0;--a:#0a7d86;--b:#d9480f;--c:#2b8a3e;--warn:#c92a2a;--ring:#b9cfcd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1417;--card:#111e22;--ink:#e3eeee;--mut:#8aa3a6;--line:#223439;--a:#3cc6d1;--b:#ff9248;--c:#74d98a;--warn:#ff7a7a;--ring:#2a444a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1417;--card:#111e22;--ink:#e3eeee;--mut:#8aa3a6;--line:#223439;--a:#3cc6d1;--b:#ff9248;--c:#74d98a;--warn:#ff7a7a;--ring:#2a444a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:0 auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
+h1{font-size:20px;margin:0;font-weight:650}
+h1 small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+h2{font-size:14px;margin:0;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.pill.ok{color:var(--c);border-color:var(--c)}.pill.bad{color:var(--warn);border-color:var(--warn)}
+.grid{display:grid;gap:12px;grid-template-columns:1.25fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--mut)}
+canvas{display:block;width:100%}
+#map{height:340px}.ch{height:160px}
+.wide{grid-column:1/-1}
+.two{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:10px}
+.stat{border-top:1px solid var(--line);padding-top:6px}
+.stat b{display:block;font-size:20px;font-weight:600}
+.stat span{font-size:12px;color:var(--mut)}
+.stale .stat b,.stale #body{opacity:.4}
+.scene{height:200px;perspective:700px;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(62deg) scale(1.05)}
+.water{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px;border:1px dashed var(--ring);border-radius:50%;background:radial-gradient(circle,transparent 55%,color-mix(in srgb,var(--a) 10%,transparent))}
+.body{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;transform-style:preserve-3d;transition:transform .8s ease}
+.f{position:absolute;background:color-mix(in srgb,var(--a) 70%,var(--card));border:1px solid var(--ink);opacity:.92}
+.top{inset:0;transform:translateZ(28px);background:var(--a)}
+.top::after{content:"";position:absolute;left:50%;top:8px;margin-left:-14px;border:14px solid transparent;border-bottom:26px solid var(--card);border-top:0}
+.bot{inset:0;transform:translateZ(-28px)}
+.s1,.s2{left:0;width:110px;height:56px;top:27px}
+.s1{transform:rotateX(90deg) translateZ(55px)}.s2{transform:rotateX(-90deg) translateZ(55px)}
+.s3,.s4{top:0;height:110px;width:56px;left:27px}
+.s3{transform:rotateY(90deg) translateZ(55px)}.s4{transform:rotateY(-90deg) translateZ(55px)}
+.s2,.s4{background:color-mix(in srgb,var(--a) 45%,var(--card))}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+@media (max-width:820px){.grid,.two{grid-template-columns:1fr}#map{height:300px}}
+@media (prefers-reduced-motion:reduce){.body{transition:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+ <h1>OpenLentic buoy<small>IMU and GPS reports over LoRa</small></h1>
+ <div class="ctl">
+  <span class="pill" id="src">Simulated: 1 s = 5 min</span>
+  <span class="pill" id="link">Waiting</span>
+  <span class="pill" id="wat">Watch circle</span>
+  <select id="sea" aria-label="Simulated sea state"><option value="calm">Calm</option><option value="mod" selected>Moderate</option><option value="rough">Rough</option></select>
+  <button id="loss">Simulate link loss</button>
+ </div>
+</header>
+<div class="grid">
+ <section class="card">
+  <div class="hd"><h2>Position and drift</h2><span class="hint" id="age">Waiting for first report</span></div>
+  <canvas id="map" aria-label="Map of buoy positions relative to its anchor point"></canvas>
+  <div class="stats">
+   <div class="stat"><b id="dist">–</b><span>From anchor (m)</span></div>
+   <div class="stat"><b id="brg">–</b><span>Bearing from anchor</span></div>
+   <div class="stat"><b id="spd">–</b><span>Drift speed (cm/s)</span></div>
+   <div class="stat"><b id="sat">–</b><span>Satellites / HDOP</span></div>
+  </div>
+  <div class="hint" style="margin-top:8px" id="ll">–</div>
+ </section>
+ <section class="card">
+  <div class="hd"><h2>Orientation at last report</h2><span class="hint">Arrow marks the bow</span></div>
+  <div class="scene"><div class="view"><div class="water"></div>
+   <div class="body" id="body"><div class="f top"></div><div class="f bot"></div><div class="f s1"></div><div class="f s2"></div><div class="f s3"></div><div class="f s4"></div></div></div></div>
+  <div class="stats">
+   <div class="stat"><b id="roll">–</b><span>Roll average (°)</span></div>
+   <div class="stat"><b id="rollmax">–</b><span>Roll peak (°)</span></div>
+   <div class="stat"><b id="pitch">–</b><span>Pitch average (°)</span></div>
+   <div class="stat"><b id="pitchmax">–</b><span>Pitch peak (°)</span></div>
+   <div class="stat"><b id="yaw">–</b><span>Heading (°)</span></div>
+  </div>
+ </section>
+ <section class="card wide">
+  <div class="two">
+   <div><div class="hd"><h2>Wave height (m)</h2><span class="hint">One point per report</span></div><canvas class="ch" id="wave" aria-label="Wave height per report"></canvas></div>
+   <div><div class="hd"><h2>Tilt peaks (°)</h2><div class="legend"><span><i style="background:var(--a)"></i>roll</span><span><i style="background:var(--b)"></i>pitch</span></div></div><canvas class="ch" id="tilt" aria-label="Peak roll and pitch per report"></canvas></div>
+  </div>
+  <div class="hint" style="margin-top:6px" id="span">–</div>
+ </section>
+ <section class="card">
+  <div class="hd"><h2>Radio link</h2><span class="hint" id="seq">–</span></div>
+  <div class="stats">
+   <div class="stat"><b id="rssi">–</b><span>RSSI (dBm)</span></div>
+   <div class="stat"><b id="snr">–</b><span>SNR (dB)</span></div>
+   <div class="stat"><b id="rx">–</b><span>Reports received</span></div>
+   <div class="stat"><b id="lost">–</b><span>Reports missed</span></div>
+  </div>
+ </section>
+ <section class="card">
+  <div class="hd"><h2>Raw IMU from SD card</h2><button id="open">Open log (CSV)</button><input type="file" id="file" accept=".csv,text/csv" hidden></div>
+  <div class="hint" id="rawmsg">After recovering the buoy, open its log to see every sample. Expected columns: t (ms), ax, ay, az, gx, gy, gz.</div>
+ </section>
+ <section class="card wide" id="raw" hidden>
+  <div class="two">
+   <div><div class="hd"><h2>Acceleration (m/s²)</h2><div class="legend"><span><i style="background:var(--a)"></i>x</span><span><i style="background:var(--b)"></i>y</span><span><i style="background:var(--c)"></i>z</span></div></div><canvas class="ch" id="acc" aria-label="Logged accelerometer"></canvas></div>
+   <div><div class="hd"><h2>Rotation rate (°/s)</h2><div class="legend"><span><i style="background:var(--a)"></i>x</span><span><i style="background:var(--b)"></i>y</span><span><i style="background:var(--c)"></i>z</span></div></div><canvas class="ch" id="gyr" aria-label="Logged gyroscope"></canvas></div>
+  </div>
+ </section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const D=Math.PI/180,TAU=2*Math.PI;
+const LAT0=47.6205,LON0=-122.249,M_LAT=110540,M_LON=111320*Math.cos(LAT0*D);
+const WATCH=25,KEEP=48,SIM_STEP=300,REPORT_S=1200,STALE_S=3000;
+const SEA={calm:{r:3,p:2,h:.15},mod:{r:8,p:5,h:.6},rough:{r:16,p:11,h:1.8}};
+const rnd=s=>(Math.random()-.5)*2*s;
+const T0=Date.UTC(2026,10,27,8,0,0);
+let simNow=T0,wall=performance.now();
+
+/* Data source: anything that calls onPacket(p) can feed the dashboard.
+   Packet: {seq,t,x,y,lat,lon,sats,hdop,roll,pitch,yaw,rollMax,pitchMax,waveH,rssi,snr}
+   t is epoch ms; x,y are metres east/north of the anchor; roll/pitch/yaw are averages
+   over the reporting interval and rollMax/pitchMax are peaks. Swap in the gateway feed here. */
+class SimLora{
+ constructor(cb){this.cb=cb;this.seq=0;this.sea='mod';this.dead=false}
+ make(t){
+  const s=SEA[this.sea],h=(t-T0)/3.6e6,j=()=>.8+Math.random()*.4;
+  const x=16*Math.cos(h/2.5)+rnd(.8),y=14*Math.sin(h/1.8)+rnd(.8);
+  return{seq:++this.seq,t,x,y,lat:LAT0+y/M_LAT,lon:LON0+x/M_LON,sats:9+Math.round(2*Math.sin(h)),hdop:.9+.3*Math.sin(h*2),
+   roll:rnd(2),pitch:rnd(1.5),yaw:(200+40*Math.sin(h/1.3)+360)%360,rollMax:s.r*j(),pitchMax:s.p*j(),waveH:s.h*j(),
+   rssi:-105+rnd(8),snr:6+rnd(4)};
+ }
+ start(){
+  for(let i=12;i>0;i--)this.cb(this.make(simNow-i*REPORT_S*1000));
+  const loop=()=>{
+   const p=this.make(simNow);
+   if(!this.dead&&Math.random()>.08)this.cb(p);
+   setTimeout(loop,3200+Math.random()*1600);
+  };
+  setTimeout(loop,4000);
+ }
+}
+
+let pkts=[],lastSeq=0,missed=0,rawData=null;
+function onPacket(p){
+ if(lastSeq)missed+=p.seq-lastSeq-1;
+ lastSeq=p.seq;pkts.push(p);
+ if(pkts.length>KEEP)pkts.shift();
+}
+const sim=new SimLora(onPacket);sim.start();
+$('sea').onchange=e=>{sim.sea=e.target.value};
+$('loss').onclick=e=>{sim.dead=!sim.dead;e.target.textContent=sim.dead?'Restore link':'Simulate link loss'};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const rd=new FileReader();
+ rd.onload=()=>parseLog(String(rd.result));
+ rd.readAsText(file);
+};
+function parseLog(text){
+ const rows=text.trim().split(/\r?\n/).map(r=>r.split(',')),head=rows.shift().map(s=>s.trim().toLowerCase());
+ const need=['t','ax','ay','az','gx','gy','gz'],idx=need.map(k=>head.indexOf(k)),miss=need.filter((k,i)=>idx[i]<0);
+ if(miss.length){$('rawmsg').textContent='Could not read the log. Missing columns: '+miss.join(', ')+'.';return}
+ const stride=Math.max(1,Math.ceil(rows.length/600)),use=rows.filter((r,i)=>i%stride===0);
+ rawData=need.slice(1).map((k,j)=>use.map(r=>+r[idx[j+1]]||0));
+ const secs=(rows[rows.length-1][idx[0]]-rows[0][idx[0]])/1000;
+ $('raw').hidden=false;
+ $('rawmsg').textContent=rows.length+' samples over '+fmtDur(secs)+(stride>1?' (drawn at every '+stride+'th sample)':'')+'.';
+}
+
+const css=()=>getComputedStyle(document.documentElement);
+function fit(cv){
+ const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.round(r.width*d),h=Math.round(r.height*d);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[r.width,r.height,c];
+}
+function drawMap(last){
+ const[w,h,c]=fit($('map')),k=css(),ink=k.getPropertyValue('--ink'),mut=k.getPropertyValue('--mut'),ring=k.getPropertyValue('--ring'),
+  acc=k.getPropertyValue('--a'),warn=k.getPropertyValue('--warn');
+ c.clearRect(0,0,w,h);
+ let ext=WATCH*1.2;pkts.forEach(p=>{ext=Math.max(ext,Math.abs(p.x)*1.15,Math.abs(p.y)*1.15)});
+ const cx=w/2,cy=h/2,sc=Math.min(w,h)/2/ext,X=x=>cx+x*sc,Y=y=>cy-y*sc,step=ext>80?40:ext>40?20:10;
+ c.font='11px system-ui';c.textAlign='left';c.lineWidth=1;
+ for(let r=step;r<=ext;r+=step){c.strokeStyle=ring;c.beginPath();c.arc(cx,cy,r*sc,0,TAU);c.stroke();c.fillStyle=mut;c.fillText(r+' m',cx+4,cy-r*sc-3)}
+ const out=last&&Math.hypot(last.x,last.y)>WATCH;
+ c.setLineDash([6,5]);c.lineWidth=1.5;c.strokeStyle=out?warn:acc;c.beginPath();c.arc(cx,cy,WATCH*sc,0,TAU);c.stroke();c.setLineDash([]);
+ c.strokeStyle=ink;c.beginPath();c.moveTo(cx-7,cy);c.lineTo(cx+7,cy);c.moveTo(cx,cy-7);c.lineTo(cx,cy+7);c.stroke();
+ c.fillStyle=mut;c.fillText('Anchor',cx+9,cy+15);
+ c.lineWidth=1.5;c.lineCap='round';
+ pkts.forEach((p,i)=>{
+  c.globalAlpha=.15+.85*(i+1)/pkts.length;c.strokeStyle=c.fillStyle=acc;
+  if(i){c.beginPath();c.moveTo(X(pkts[i-1].x),Y(pkts[i-1].y));c.lineTo(X(p.x),Y(p.y));c.stroke()}
+  c.beginPath();c.arc(X(p.x),Y(p.y),2.5,0,TAU);c.fill();
+ });
+ c.globalAlpha=1;
+ if(last){
+  c.save();c.translate(X(last.x),Y(last.y));c.rotate(last.yaw*D);
+  c.fillStyle=out?warn:acc;c.strokeStyle=ink;c.lineWidth=1.5;
+  c.beginPath();c.moveTo(0,-11);c.lineTo(7,8);c.lineTo(0,4);c.lineTo(-7,8);c.closePath();c.fill();c.stroke();c.restore();
+ }
+ c.fillStyle=ink;c.textAlign='right';c.fillText('N ↑',w-8,16);
+}
+function lineChart(id,series,dec){
+ const[w,h,c]=fit($(id)),k=css(),mut=k.getPropertyValue('--mut'),line=k.getPropertyValue('--line'),cols=['--a','--b','--c'].map(v=>k.getPropertyValue(v));
+ c.clearRect(0,0,w,h);
+ let lo=Infinity,hi=-Infinity;series.forEach(s=>s.forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v)}));
+ if(!isFinite(lo))return;
+ const pad=(hi-lo)*.1||1;lo-=pad;hi+=pad;
+ const L=38,T=6,B=4,pw=w-L-8,ph=h-B-T,Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
+ c.font='11px system-ui';c.textAlign='right';c.fillStyle=mut;c.strokeStyle=line;c.lineWidth=1;
+ for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(w-4,y);c.stroke();c.fillText(v.toFixed(dec),L-5,y+4)}
+ series.forEach((s,j)=>{
+  c.strokeStyle=c.fillStyle=cols[j];c.lineWidth=1.6;c.beginPath();
+  s.forEach((v,i)=>{const x=L+pw*i/Math.max(1,s.length-1);i?c.lineTo(x,Y(v)):c.moveTo(x,Y(v))});c.stroke();
+  if(s.length<=60)s.forEach((v,i)=>{c.beginPath();c.arc(L+pw*i/Math.max(1,s.length-1),Y(v),2.5,0,TAU);c.fill()});
+ });
+}
+const f=(v,d=1)=>v.toFixed(d);
+function fmtDur(s){s=Math.round(s);const m=Math.round(s/60);return s<90?s+' s':m<90?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'}
+function setPill(id,text,cls){const e=$(id);e.textContent=text;e.className='pill '+(cls||'')}
+function render(now){
+ simNow+=(now-wall)/1000*SIM_STEP;wall=now;
+ const last=pkts[pkts.length-1];
+ if(last){
+  const age=(simNow-last.t)/1000,stale=age>STALE_S,dist=Math.hypot(last.x,last.y),brg=(Math.atan2(last.x,last.y)/D+360)%360;
+  const prev=pkts[pkts.length-2],spd=prev?Math.hypot(last.x-prev.x,last.y-prev.y)/((last.t-prev.t)/1000)*100:0;
+  $('app').classList.toggle('stale',stale);
+  setPill('link',stale?'No signal for '+fmtDur(age):'Live, heard '+fmtDur(age)+' ago',stale?'bad':'ok');
+  $('age').textContent='Report '+last.seq+' at '+new Date(last.t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  $('dist').textContent=f(dist);$('brg').textContent=f(brg,0)+'°';$('spd').textContent=f(spd,1);
+  $('sat').textContent=last.sats+' / '+f(last.hdop,1);
+  $('ll').textContent=f(last.lat,6)+'° N, '+f(Math.abs(last.lon),6)+'° W';
+  $('roll').textContent=f(last.roll);$('rollmax').textContent=f(last.rollMax);$('pitch').textContent=f(last.pitch);
+  $('pitchmax').textContent=f(last.pitchMax);$('yaw').textContent=f(last.yaw,0);
+  $('body').style.transform='rotateZ('+last.yaw+'deg) rotateX('+(-last.pitch)+'deg) rotateY('+last.roll+'deg)';
+  const out=dist>WATCH;setPill('wat',out?'Outside watch circle':'Inside watch circle',out?'bad':'ok');
+  $('rssi').textContent=f(last.rssi,0);$('snr').textContent=f(last.snr);$('rx').textContent=pkts.length>=KEEP?lastSeq-missed:pkts.length;
+  $('rx').textContent=lastSeq-missed;$('lost').textContent=missed;$('seq').textContent='Last report number '+last.seq;
+  $('span').textContent='Last '+pkts.length+' reports, covering '+fmtDur((last.t-pkts[0].t)/1000)+'.';
+ }
+ drawMap(last);
+ lineChart('wave',[pkts.map(p=>p.waveH)],2);
+ lineChart('tilt',[pkts.map(p=>p.rollMax),pkts.map(p=>p.pitchMax)],1);
+ if(rawData&&!$('raw').hidden){lineChart('acc',rawData.slice(0,3),1);lineChart('gyr',rawData.slice(3),0)}
+ requestAnimationFrame(render);
+}
+requestAnimationFrame(render);
+</script>
+</body>
+</html>
