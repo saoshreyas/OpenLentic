@@ -22,6 +22,9 @@ button,select{font:inherit;font-size:13px;color:var(--ink);background:var(--card
 button:focus-visible,select:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 .pill{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
 .pill.ok{color:var(--c);border-color:var(--c)}.pill.bad{color:var(--warn);border-color:var(--warn)}
+input{font:inherit;font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:9.5em}
+input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.arow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .grid{display:grid;gap:12px;grid-template-columns:1.25fr 1fr}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}
@@ -64,8 +67,10 @@ canvas{display:block;width:100%}
   <span class="pill" id="wat">Watch circle</span>
   <select id="sea" aria-label="Simulated sea state"><option value="calm">Calm</option><option value="mod" selected>Moderate</option><option value="rough">Rough</option></select>
   <button id="loss">Simulate link loss</button>
+  <button id="conn">Connect to gateway</button>
  </div>
 </header>
+<div class="hint" id="connmsg" role="status" style="margin:-6px 0 12px"></div>
 <div class="grid">
  <section class="card">
   <div class="hd"><h2>Position and drift</h2><span class="hint" id="age">Waiting for first report</span></div>
@@ -77,6 +82,8 @@ canvas{display:block;width:100%}
    <div class="stat"><b id="sat">–</b><span>Satellites / HDOP</span></div>
   </div>
   <div class="hint" style="margin-top:8px" id="ll">–</div>
+  <div class="arow"><label class="hint" for="alat">Anchor</label><input id="alat" inputmode="decimal" placeholder="Latitude" aria-label="Anchor latitude"><input id="alon" inputmode="decimal" placeholder="Longitude" aria-label="Anchor longitude"><button id="aset">Set anchor</button><button id="alast">Use last fix</button></div>
+  <div class="hint" id="amsg" role="status">Enter the mooring position. It applies to device data and is remembered on this computer.</div>
  </section>
  <section class="card">
   <div class="hd"><h2>Orientation at last report</h2><span class="hint">Arrow marks the bow</span></div>
@@ -122,7 +129,7 @@ canvas{display:block;width:100%}
 const $=id=>document.getElementById(id);
 const D=Math.PI/180,TAU=2*Math.PI;
 const LAT0=47.6205,LON0=-122.249,M_LAT=110540,M_LON=111320*Math.cos(LAT0*D);
-const WATCH=25,KEEP=48,SIM_STEP=300,REPORT_S=1200,STALE_S=3000;
+const WATCH=25,KEEP=48,SIM_STEP=300,REPORT_S=1200,STALE_S=4500;
 const SEA={calm:{r:3,p:2,h:.15},mod:{r:8,p:5,h:.6},rough:{r:16,p:11,h:1.8}};
 const rnd=s=>(Math.random()-.5)*2*s;
 const T0=Date.UTC(2026,10,27,8,0,0);
@@ -133,7 +140,7 @@ let simNow=T0,wall=performance.now();
    t is epoch ms; x,y are metres east/north of the anchor; roll/pitch/yaw are averages
    over the reporting interval and rollMax/pitchMax are peaks. Swap in the gateway feed here. */
 class SimLora{
- constructor(cb){this.cb=cb;this.seq=0;this.sea='mod';this.dead=false}
+ constructor(cb){this.cb=cb;this.seq=0;this.sea='mod';this.dead=false;this.off=false}
  make(t){
   const s=SEA[this.sea],h=(t-T0)/3.6e6,j=()=>.8+Math.random()*.4;
   const x=16*Math.cos(h/2.5)+rnd(.8),y=14*Math.sin(h/1.8)+rnd(.8);
@@ -145,7 +152,7 @@ class SimLora{
   for(let i=12;i>0;i--)this.cb(this.make(simNow-i*REPORT_S*1000));
   const loop=()=>{
    const p=this.make(simNow);
-   if(!this.dead&&Math.random()>.08)this.cb(p);
+   if(!this.off&&!this.dead&&Math.random()>.08)this.cb(p);
    setTimeout(loop,3200+Math.random()*1600);
   };
   setTimeout(loop,4000);
@@ -178,6 +185,88 @@ function parseLog(text){
  $('raw').hidden=false;
  $('rawmsg').textContent=rows.length+' samples over '+fmtDur(secs)+(stride>1?' (drawn at every '+stride+'th sample)':'')+'.';
 }
+
+/* Device connection: Web Serial to a LoRa gateway over USB, one JSON object per line.
+   Gateway commands: {"cmd":"ping"} -> {"ok":true,"radio":true}
+                     {"cmd":"ping_buoy"} -> {"buoy":true,"rssi":-92,"snr":7}
+   Gateway reports:  {"seq":n,"lat":..,"lon":..,"sats":..,"hdop":..,"roll":..,"pitch":..,"yaw":..,
+                      "rollMax":..,"pitchMax":..,"waveH":..,"rssi":..,"snr":..} */
+let live=false,port=null,writer=null,reader=null,anchor=null,anchorAuto=false,waiters=[];
+function setConn(state,msg){
+ const b=$('conn');b.textContent=state==='on'?'Disconnect':state==='busy'?'Connecting…':'Connect to gateway';
+ b.disabled=state==='busy';$('connmsg').textContent=msg||'';
+}
+const send=o=>writer.write(JSON.stringify(o)+'\n');
+function expect(key,ms){
+ return new Promise(res=>{
+  const w={key,res};waiters.push(w);
+  setTimeout(()=>{waiters=waiters.filter(x=>x!==w);res(null)},ms);
+ });
+}
+function handleLine(line){
+ let m;try{m=JSON.parse(line)}catch(e){return}
+ const w=waiters.find(x=>x.key in m);
+ if(w){waiters=waiters.filter(x=>x!==w);w.res(m);return}
+ if('lat' in m&&'lon' in m&&'seq' in m)devicePacket(m);
+}
+const place=m=>({x:(m.lon-anchor.lon)*111320*Math.cos(anchor.lat*D),y:(m.lat-anchor.lat)*M_LAT});
+function setAnchor(lat,lon,note){
+ if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180){$('amsg').textContent='Enter latitude and longitude in decimal degrees, for example 47.6205 and -122.2490.';return}
+ anchor={lat,lon};anchorAuto=false;$('alat').value=lat.toFixed(6);$('alon').value=lon.toFixed(6);
+ if(live)pkts.forEach(p=>Object.assign(p,place(p)));
+ $('amsg').textContent=note||'Anchor set. The watch circle and drift are measured from this point.';
+ try{localStorage.setItem('ol-anchor',JSON.stringify(anchor))}catch(e){}
+}
+$('aset').onclick=()=>setAnchor(parseFloat($('alat').value),parseFloat($('alon').value));
+$('alast').onclick=()=>{
+ const p=pkts[pkts.length-1];
+ if(p&&live)setAnchor(p.lat,p.lon);else $('amsg').textContent='There is no device fix to copy yet.';
+};
+try{const s=JSON.parse(localStorage.getItem('ol-anchor'));if(s)setAnchor(s.lat,s.lon,'Saved anchor loaded.')}catch(e){}
+function devicePacket(m){
+ if(!anchor){anchor={lat:m.lat,lon:m.lon};anchorAuto=true;$('amsg').textContent='No anchor entered, so the first fix is being used. Enter the mooring position to change that.'}
+ 
+ onPacket({...m,t:Date.now(),...place(m)});
+}
+async function readLoop(){
+ const dec=new TextDecoderStream();port.readable.pipeTo(dec.writable).catch(()=>{});
+ reader=dec.readable.getReader();let acc='';
+ try{for(;;){
+  const{value,done}=await reader.read();if(done)break;
+  acc+=value;const parts=acc.split('\n');acc=parts.pop();
+  parts.forEach(l=>l.trim()&&handleLine(l));
+ }}catch(e){}
+ if(port)await disconnect('Connection lost: the gateway stopped sending data.');
+}
+async function disconnect(msg){
+ const p=port;port=null;
+ try{await reader.cancel()}catch(e){}
+ try{writer.releaseLock()}catch(e){}
+ try{await p.close()}catch(e){}
+ reader=writer=null;live=false;pkts=[];missed=0;lastSeq=0;if(anchorAuto)anchor=null;anchorAuto=false;sim.off=false;
+ setConn('off',msg||'');setPill('src','Simulated: 1 s = 5 min');
+}
+async function connect(){
+ if(!('serial' in navigator)){setConn('off','Fail: this browser or view cannot open a serial port. Use Chrome or Edge, ideally on the kiosk itself.');return}
+ setConn('busy','Choose the gateway’s serial port…');
+ try{port=await navigator.serial.requestPort();await port.open({baudRate:115200})}
+ catch(e){port=null;setConn('off','Fail: no serial port was opened ('+(e.name==='NotFoundError'?'none chosen':e.message)+').');return}
+ const enc=new TextEncoderStream();enc.readable.pipeTo(port.writable).catch(()=>{});
+ writer=enc.writable.getWriter();readLoop();
+ setConn('busy','Checking the gateway…');
+ await send({cmd:'ping'});
+ const g=await expect('radio',3000);
+ if(!g||!g.radio){await disconnect(g?'Fail: the gateway is on but its LoRa radio did not respond.':'Fail: no reply from the gateway. Check the cable and its power.');return}
+ live=true;sim.off=true;pkts=[];missed=0;lastSeq=0;if(anchorAuto)anchor=null;anchorAuto=false;setPill('src','Device data','ok');
+ setConn('on','Gateway OK. Waiting for the buoy: it only listens briefly after each report, so this can take up to 35 min.');
+ await send({cmd:'ping_buoy'});
+ const b=await expect('buoy',35*60*1000);
+ if(!port)return;
+ if(b&&b.buoy)setConn('on','Connected: the gateway and the buoy both answered (RSSI '+b.rssi+' dBm).');
+ else if(lastSeq)setConn('on','The buoy is sending reports but did not acknowledge the check. It may not be listening.');
+ else setConn('on','Fail: the gateway’s radio works, but nothing was heard from the buoy in 35 min. It may be off or out of range. Still listening.');
+}
+$('conn').onclick=()=>port?disconnect('Disconnected.'):connect();
 
 const css=()=>getComputedStyle(document.documentElement);
 function fit(cv){
@@ -230,7 +319,7 @@ const f=(v,d=1)=>v.toFixed(d);
 function fmtDur(s){s=Math.round(s);const m=Math.round(s/60);return s<90?s+' s':m<90?m+' min':Math.floor(m/60)+' h '+String(m%60).padStart(2,'0')+' min'}
 function setPill(id,text,cls){const e=$(id);e.textContent=text;e.className='pill '+(cls||'')}
 function render(now){
- simNow+=(now-wall)/1000*SIM_STEP;wall=now;
+ simNow=live?Date.now():simNow+(now-wall)/1000*SIM_STEP;wall=now;
  const last=pkts[pkts.length-1];
  if(last){
   const age=(simNow-last.t)/1000,stale=age>STALE_S,dist=Math.hypot(last.x,last.y),brg=(Math.atan2(last.x,last.y)/D+360)%360;
