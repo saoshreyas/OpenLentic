@@ -1,0 +1,194 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/27.0.9 Chrome/134.0.6998.205 Electron/35.4.0 Safari/537.36" version="27.0.9">
+  <diagram name="第 1 页" id="95ZHSXwNlcXd2mdjWv6Z">
+    <mxGraphModel dx="1176" dy="1987" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-24" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="-30" width="880" height="590" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-5" value="A lake or a river" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="280" y="90" width="690" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-6" value="mayor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="240" y="80" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-7" value="us" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="250" y="300" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-8" value="our product" style="whiteSpace=wrap;html=1;aspect=fixed;" parent="1" vertex="1">
+          <mxGeometry x="550" y="209.98" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-9" value="villagers" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="430" y="90" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-10" value="villagers" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="470" y="50" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-11" value="villagers" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="520" y="50" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-12" value="drink, swim, wash clothes, fish" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="410" y="20" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-13" value="option screen" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" parent="1" vertex="1">
+          <mxGeometry x="595" y="110" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-14" value="phone" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" parent="1" vertex="1">
+          <mxGeometry x="550" y="60" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-15" value="" style="curved=1;endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="655" y="120" as="sourcePoint" />
+            <mxPoint x="705" y="70" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="705" y="120" />
+              <mxPoint x="655" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-16" value="data:&lt;div&gt;temp, turbidity, pH, ecoli, algae&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="710" y="50" width="170" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-17" value="construction firm" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="980" y="200" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-18" value="" style="triangle;whiteSpace=wrap;html=1;rotation=30;" parent="1" vertex="1">
+          <mxGeometry x="980.05" y="169.98" width="30" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-19" value="toxic waste" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" parent="1" vertex="1">
+          <mxGeometry x="855" y="199.98" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-20" value="" style="curved=1;endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" parent="1" target="ck3YJ-rOxkA5lIO5iDrD-16" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="590" y="70" as="sourcePoint" />
+            <mxPoint x="640" y="20" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="640" y="70" />
+              <mxPoint x="630" y="20" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-21" value="Anomaly detection" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="710" y="80" width="170" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-25" value="" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="190" y="780" width="880" height="590" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-26" value="The Cut (example)" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="280" y="900" width="690" height="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-27" value="Whoever supervises water safety&lt;div&gt;/ oceanography department?&lt;/div&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="280" y="890" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-28" value="us" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="250" y="1110" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-29" value="our product" style="whiteSpace=wrap;html=1;aspect=fixed;" parent="1" vertex="1">
+          <mxGeometry x="480" y="1080" width="60" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-32" value="students&lt;div&gt;drinking water&lt;/div&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="480" y="875" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-34" value="option screen" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" parent="1" vertex="1">
+          <mxGeometry x="595" y="920" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-35" value="phone" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" parent="1" vertex="1">
+          <mxGeometry x="550" y="870" width="40" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-36" value="" style="curved=1;endArrow=classic;html=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="655" y="930" as="sourcePoint" />
+            <mxPoint x="705" y="880" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="705" y="930" />
+              <mxPoint x="655" y="880" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-37" value="data:&lt;div&gt;temp, turbidity, pH, ecoli, algae&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="710" y="860" width="170" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-38" value="illegal waste dumping" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="980" y="1010" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-39" value="" style="triangle;whiteSpace=wrap;html=1;rotation=30;" parent="1" vertex="1">
+          <mxGeometry x="980.05" y="979.98" width="30" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-40" value="toxic waste" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" parent="1" vertex="1">
+          <mxGeometry x="870" y="1025" width="60" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-41" value="" style="curved=1;endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" parent="1" target="ck3YJ-rOxkA5lIO5iDrD-37" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="590" y="880" as="sourcePoint" />
+            <mxPoint x="640" y="830" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="640" y="880" />
+              <mxPoint x="630" y="830" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-42" value="Anomaly detection&lt;div&gt;Send in UW news/email chain to alarm if there&#39;s health hazards&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="710" y="900" width="170" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-43" value="Village" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="190" y="-30" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-44" value="University of Washington" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="190" y="780" width="90" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-45" value="students fishing" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" parent="1" vertex="1">
+          <mxGeometry x="410" y="950" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-46" value="students&lt;div&gt;swimming&lt;/div&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;rotation=60;" parent="1" vertex="1">
+          <mxGeometry x="535" y="950" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-50" value="" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.flash" parent="1" vertex="1">
+          <mxGeometry x="960" y="1175" width="60" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ck3YJ-rOxkA5lIO5iDrD-49" value="storm&lt;div&gt;or extreme&lt;/div&gt;&lt;div&gt;weather&lt;/div&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="930" y="1130" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-1" value="students&lt;div&gt;swimming&lt;/div&gt;" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;rotation=60;" vertex="1" parent="1">
+          <mxGeometry x="655.0007621135331" y="979.9803810567666" width="30" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-3" value="change in pH, introduction of other wastes" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="840" y="1160" width="90" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-5" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="980.05" y="1050" as="sourcePoint" />
+            <mxPoint x="930.05" y="1050" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-6" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="980" y="1230" as="sourcePoint" />
+            <mxPoint x="930" y="1230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-7" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="970" y="239.17000000000002" as="sourcePoint" />
+            <mxPoint x="920" y="239.17000000000002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-11" value="" style="verticalLabelPosition=bottom;verticalAlign=top;html=1;shape=mxgraph.basic.flash" vertex="1" parent="1">
+          <mxGeometry x="970" y="345" width="60" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-12" value="storm&lt;div&gt;or extreme&lt;/div&gt;&lt;div&gt;weather&lt;/div&gt;" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="300" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-13" value="change in pH, introduction of other wastes" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="850" y="330" width="90" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="iwsVarOio2GDJMD1kmSe-14" value="" style="endArrow=classic;html=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="990" y="400" as="sourcePoint" />
+            <mxPoint x="940" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
