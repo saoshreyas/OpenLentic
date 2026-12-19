@@ -662,13 +662,25 @@
         "uuid": "a5d89f73-af6b-4d99-a694-f5955b6b0fed"
       }
     ],
-    "used_designators": "#PWR1-10,J1,U1-11",
+    "used_designators": "#PWR1-29,J1,U1-11,C1-5",
     "variants": []
   },
   "sheets": [
     [
       "a5d89f73-af6b-4d99-a694-f5955b6b0fed",
       "OpenLentic Rev1"
+    ],
+    [
+      "8b4c8105-7e21-4440-a168-87d093f3bc4f",
+      "Power"
+    ],
+    [
+      "4f8bea26-aa9d-42e9-9d12-70af944c8fd8",
+      "Sensors"
+    ],
+    [
+      "b393e0b1-5149-46a8-b320-fccd146cbc02",
+      "Digital Telem"
     ]
   ],
   "text_variables": {},
