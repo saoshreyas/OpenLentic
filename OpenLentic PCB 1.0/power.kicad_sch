@@ -2537,7 +2537,7 @@
 	)
 	(symbol
 		(lib_id "Adafruit_4755:Adafruit_4755_bq24074_Charger")
-		(at 97.79 83.82 0)
+		(at 80.01 85.09 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2548,7 +2548,7 @@
 		(fields_autoplaced yes)
 		(uuid "c21fa1f7-e38f-43fa-9128-62b45733d1ef")
 		(property "Reference" "U9"
-			(at 97.79 66.04 0)
+			(at 80.01 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2558,7 +2558,7 @@
 			)
 		)
 		(property "Value" "Adafruit_4755"
-			(at 97.79 68.58 0)
+			(at 80.01 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2568,7 +2568,7 @@
 			)
 		)
 		(property "Footprint" "Adafruit_4755_KiCad:Adafruit_4755_bq24074_1x11_P2.54mm_MountingHoles"
-			(at 97.79 100.33 0)
+			(at 80.01 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2579,7 +2579,7 @@
 			)
 		)
 		(property "Datasheet" "https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout"
-			(at 97.79 102.87 0)
+			(at 80.01 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2590,7 +2590,7 @@
 			)
 		)
 		(property "Description" "Adafruit 4755 universal USB/DC/solar 1-cell LiPo charger, bq24074, 0.5-1.5A, power-path OUT (<=4.4V). Pin numbers = Adafruit Eagle JP3."
-			(at 97.79 83.82 0)
+			(at 80.01 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
