@@ -1146,6 +1146,17 @@
 		)
 		(uuid "d3ec48b9-231b-48f3-b5e7-5b61bea276a1")
 	)
+	(text "3x ADC pins\n2x UART Tx & Rx"
+		(exclude_from_sim no)
+		(at 13.97 15.748 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ff99a1db-e521-48a2-9baf-46f357effb57")
+	)
 	(wire
 		(pts
 			(xy 52.07 55.88) (xy 44.45 55.88)
@@ -1416,7 +1427,7 @@
 		)
 		(uuid "f4536ac0-c7d1-40cd-92e1-39c78cdfc889")
 	)
-	(label "ADC_TDS"
+	(label "ADC_TEMP"
 		(at 166.37 49.53 0)
 		(effects
 			(font
@@ -1426,37 +1437,7 @@
 		)
 		(uuid "1f7a7950-e15f-42a7-a4dc-8bfe2b8bf7c5")
 	)
-	(label "UART_RX_TUR"
-		(at 39.37 85.09 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "40b0c575-a9c3-4036-9393-b2811a67bf16")
-	)
 	(label "UART_TX_DO"
-		(at 39.37 40.64 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "630f8e94-34c2-42a5-8e75-1dc59b60684f")
-	)
-	(label "UART_TX_TUR"
-		(at 39.37 82.55 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "81b340a2-56b8-4eb1-93ca-7dfb79201808")
-	)
-	(label "UART_RX_DO"
 		(at 39.37 43.18 0)
 		(effects
 			(font
@@ -1464,9 +1445,29 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "83c5355d-8d7f-443a-ad5b-c7bb8cb6a0a9")
+		(uuid "27df9933-1cb3-4063-b863-da37e7ad88ce")
 	)
-	(label "ADC_TDS"
+	(label "UART_TX_TUR"
+		(at 39.37 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "34fe7c6e-48aa-4abf-8f1b-59af688570e1")
+	)
+	(label "UART_RX_TUR"
+		(at 39.37 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4750e291-aded-4333-ab25-6cc110b1c0d5")
+	)
+	(label "ADC_PH"
 		(at 165.1 130.81 0)
 		(effects
 			(font
@@ -1475,6 +1476,16 @@
 			(justify left bottom)
 		)
 		(uuid "9f57a5dd-8491-4fc5-bfbf-57065f60a0e5")
+	)
+	(label "UART_RX_DO"
+		(at 39.37 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d4916d5a-f355-4410-8bef-cc55469b37ae")
 	)
 	(label "ADC_TDS"
 		(at 165.1 93.98 0)
@@ -1485,6 +1496,83 @@
 			(justify left bottom)
 		)
 		(uuid "f3b10858-23cf-44b4-9a30-0e6fda199a78")
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 44.45 46.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "05e70012-97af-492e-99a7-93a95a57bce7")
+		(property "Reference" "#PWR014"
+			(at 44.45 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3D"
+			(at 40.386 45.974 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 44.45 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 44.45 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 44.45 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "64121ecd-81a4-416b-8fd6-d86f23e58b6c")
+		)
+		(instances
+			(project "OpenLentic Rev1"
+				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "SEN0169-V2:DFRobot_SEN0169-V2_pH_Meter")
@@ -1670,6 +1758,83 @@
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
 					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 44.45 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2085ca99-459a-4d03-9f34-3ed6117b1c57")
+		(property "Reference" "#PWR024"
+			(at 44.45 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3D"
+			(at 40.894 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 44.45 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 44.45 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 44.45 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c1bf9315-b94a-466a-a24c-9016f87563ce")
+		)
+		(instances
+			(project "OpenLentic Rev1"
+				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -2099,160 +2264,6 @@
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
 					(reference "#PWR023")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 44.45 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7bbb24c9-bbf2-4580-a1ef-2985aad1566b")
-		(property "Reference" "#PWR033"
-			(at 44.45 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3A_CH1"
-			(at 38.608 87.884 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 44.45 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 44.45 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 44.45 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "49e0ec90-cf2c-45ad-9fff-734e10e04da3")
-		)
-		(instances
-			(project "OpenLentic Rev1"
-				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
-					(reference "#PWR033")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 44.45 46.99 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "977f495c-8611-4eca-a6ea-789b27627002")
-		(property "Reference" "#PWR030"
-			(at 44.45 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3A_CH1"
-			(at 38.608 45.974 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 44.45 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 44.45 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 44.45 46.99 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9e1e6724-0846-4494-a2d8-06b9f3642182")
-		)
-		(instances
-			(project "OpenLentic Rev1"
-				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
-					(reference "#PWR030")
 					(unit 1)
 				)
 			)
