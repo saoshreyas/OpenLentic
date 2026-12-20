@@ -59,7 +59,7 @@
   "git": {
     "integration_disabled": false,
     "repo_type": "https",
-    "repo_username": "saoshreyas",
+    "repo_username": "",
     "ssh_key": ""
   },
   "meta": {
