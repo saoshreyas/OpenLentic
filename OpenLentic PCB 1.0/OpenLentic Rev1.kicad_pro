@@ -517,8 +517,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": {},
-    "netclass_assignments": {},
+    "net_colors": null,
+    "netclass_assignments": null,
     "netclass_patterns": []
   },
   "pcbnew": {
@@ -633,9 +633,9 @@
       "intersheets_ref_own_page": true,
       "intersheets_ref_prefix": "",
       "intersheets_ref_short": false,
-      "intersheets_ref_show": true,
+      "intersheets_ref_show": false,
       "intersheets_ref_suffix": "",
-      "junction_size_choice": 5,
+      "junction_size_choice": 3,
       "label_size_ratio": 0.375,
       "operating_point_overlay_i_precision": 3,
       "operating_point_overlay_i_range": "~A",
@@ -662,7 +662,7 @@
         "uuid": "a5d89f73-af6b-4d99-a694-f5955b6b0fed"
       }
     ],
-    "used_designators": "#PWR1-40,BT1,C1-13,J1,R1-7,U1-12",
+    "used_designators": "#PWR1-41,BT1,C1-13,J1,R1-7,U1-12",
     "variants": []
   },
   "sheets": [
