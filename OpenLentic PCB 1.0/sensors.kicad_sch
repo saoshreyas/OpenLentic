@@ -1409,7 +1409,7 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 82.55) (xy 52.07 82.55)
+			(xy 33.02 82.55) (xy 52.07 82.55)
 		)
 		(stroke
 			(width 0)
@@ -1510,6 +1510,7 @@
 		(uuid "25855cef-b873-4455-882f-f4cbfe61e597")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 17.0929 40.64 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1533,6 +1534,7 @@
 		(uuid "330f46f3-921d-4d18-8f00-5733c9ccbf41")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 151.1081 130.81 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1556,6 +1558,7 @@
 		(uuid "690dcdf5-6754-4a21-9fa1-575ff64d68f6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 17.6977 85.09 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1579,6 +1582,7 @@
 		(uuid "740729a3-b055-4ac0-adc7-2a29c676c05a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 140.5627 49.53 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1591,7 +1595,7 @@
 	)
 	(global_label "UART_RX_TUR"
 		(shape output)
-		(at 31.75 82.55 180)
+		(at 33.02 82.55 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1601,7 +1605,8 @@
 		)
 		(uuid "871414c9-429d-4378-812f-d2977ad6dfba")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 16.1253 82.55 0)
+			(at 17.3953 82.55 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1625,6 +1630,7 @@
 		(uuid "8d3d54a1-cac2-47df-a42d-18063fd716e2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 17.3953 43.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1648,6 +1654,7 @@
 		(uuid "b4bf528b-ed57-4b78-83f4-dbb7cbbc39f7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 150.201 93.98 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1680,7 +1687,7 @@
 				)
 			)
 		)
-		(property "Value" "3V3D"
+		(property "Value" "+3V3D"
 			(at 40.386 45.974 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1730,6 +1737,83 @@
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
 					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 172.72 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "08dbf8ae-4243-4dac-8da6-0602076f2016")
+		(property "Reference" "#PWR034"
+			(at 172.72 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3A"
+			(at 171.958 122.682 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 172.72 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 172.72 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "79a05359-401f-4465-992f-2fdeca0ded64")
+		)
+		(instances
+			(project "OpenLentic Rev1"
+				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -1946,8 +2030,8 @@
 				)
 			)
 		)
-		(property "Value" "3V3D"
-			(at 40.894 87.63 0)
+		(property "Value" "+3V3D"
+			(at 40.386 88.392 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2276,83 +2360,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 172.72 127 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "707c1818-f56e-4500-a7a3-71d91f732ffc")
-		(property "Reference" "#PWR034"
-			(at 172.72 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3A_CH2"
-			(at 166.878 126.238 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 172.72 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 172.72 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 172.72 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ec2c7e31-9df1-4d3a-8e1a-16693fe1e375")
-		)
-		(instances
-			(project "OpenLentic Rev1"
-				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/4f8bea26-aa9d-42e9-9d12-70af944c8fd8"
-					(reference "#PWR034")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 171.45 53.34 0)
 		(unit 1)
@@ -2453,8 +2460,8 @@
 				)
 			)
 		)
-		(property "Value" "3V3A_CH2"
-			(at 166.878 89.408 0)
+		(property "Value" "+3V3A"
+			(at 171.958 85.852 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2596,7 +2603,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d6d5303a-5210-4d8b-a83c-34aa933d0327")
 		(property "Reference" "#PWR029"
 			(at 44.45 63.5 0)
@@ -2609,14 +2615,15 @@
 				)
 			)
 		)
-		(property "Value" "AGND"
-			(at 44.45 62.23 0)
+		(property "Value" "DGND"
+			(at 42.164 61.722 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -2686,8 +2693,8 @@
 				)
 			)
 		)
-		(property "Value" "3V3D"
-			(at 170.18 44.704 0)
+		(property "Value" "+3V3D"
+			(at 173.99 42.164 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2829,7 +2836,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "f4863ca4-0cf2-4d25-99a1-f437a73ef4cf")
 		(property "Reference" "#PWR027"
 			(at 44.45 105.41 0)
@@ -2842,14 +2848,15 @@
 				)
 			)
 		)
-		(property "Value" "AGND"
-			(at 44.45 104.14 0)
+		(property "Value" "DGND"
+			(at 42.164 103.632 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
