@@ -2097,6 +2097,24 @@
 		)
 		(uuid "ed276ba6-a017-4ec8-9baf-8d224d872c7f")
 	)
+	(junction
+		(at 113.03 129.54)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2067bde1-0ec6-4758-9b38-2933dfd37cc1")
+	)
+	(junction
+		(at 113.03 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8c84daa3-f4c8-42a8-8176-6a9723008de4")
+	)
+	(junction
+		(at 116.84 132.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d07d4c18-0801-4ee9-88df-9c08e332e461")
+	)
 	(no_connect
 		(at 59.69 132.08)
 		(uuid "0b687724-dc7f-4fef-a3ef-7885e2f47cc6")
@@ -2143,6 +2161,16 @@
 	)
 	(wire
 		(pts
+			(xy 105.41 124.46) (xy 107.95 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13e313ff-2fcb-4b44-ab3c-74cc8fdef0ff")
+	)
+	(wire
+		(pts
 			(xy 107.95 96.52) (xy 101.6 96.52)
 		)
 		(stroke
@@ -2150,6 +2178,16 @@
 			(type default)
 		)
 		(uuid "1b2ff854-f3f9-4948-952f-cf2ce41ed369")
+	)
+	(wire
+		(pts
+			(xy 113.03 125.73) (xy 113.03 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f8fee7e-e906-4fbc-9b0a-6b135ebfe188")
 	)
 	(wire
 		(pts
@@ -2163,7 +2201,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 128.27) (xy 121.92 127)
+			(xy 132.08 128.27) (xy 132.08 127)
 		)
 		(stroke
 			(width 0)
@@ -2183,6 +2221,16 @@
 	)
 	(wire
 		(pts
+			(xy 107.95 116.84) (xy 113.03 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b34ca0f-f767-4c3e-b77b-2d662b33873a")
+	)
+	(wire
+		(pts
 			(xy 53.34 157.48) (xy 59.69 157.48)
 		)
 		(stroke
@@ -2193,7 +2241,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 127) (xy 105.41 127)
+			(xy 132.08 127) (xy 105.41 127)
 		)
 		(stroke
 			(width 0)
@@ -2253,7 +2301,7 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 129.54) (xy 111.76 129.54)
+			(xy 105.41 129.54) (xy 113.03 129.54)
 		)
 		(stroke
 			(width 0)
@@ -2280,16 +2328,6 @@
 			(type default)
 		)
 		(uuid "5ac71b2d-aa25-46b9-8ed2-5114f983a72c")
-	)
-	(wire
-		(pts
-			(xy 36.83 39.37) (xy 43.18 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e0bca4f-d3a4-49c6-a406-1ad5b8250d36")
 	)
 	(wire
 		(pts
@@ -2323,6 +2361,26 @@
 	)
 	(wire
 		(pts
+			(xy 113.03 129.54) (xy 119.38 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fffb1c1-6508-4b2f-a186-586ce272a4d0")
+	)
+	(wire
+		(pts
+			(xy 113.03 118.11) (xy 113.03 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "839f4ff2-8f86-47fc-a0a1-f5aa7cd88c15")
+	)
+	(wire
+		(pts
 			(xy 53.34 156.21) (xy 53.34 157.48)
 		)
 		(stroke
@@ -2343,6 +2401,16 @@
 	)
 	(wire
 		(pts
+			(xy 116.84 132.08) (xy 119.38 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f3e8182-91ba-4666-a761-f0e1ea7bb85e")
+	)
+	(wire
+		(pts
 			(xy 59.69 121.92) (xy 53.34 121.92)
 		)
 		(stroke
@@ -2360,6 +2428,36 @@
 			(type default)
 		)
 		(uuid "96da3bd5-14df-46c7-a671-02fcc3d809a1")
+	)
+	(wire
+		(pts
+			(xy 113.03 116.84) (xy 116.84 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9bb2275e-f84a-4b9d-ab96-6ca6c194ce11")
+	)
+	(wire
+		(pts
+			(xy 116.84 116.84) (xy 116.84 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4be4c37-87da-4262-9aab-b5de85e9b926")
+	)
+	(wire
+		(pts
+			(xy 110.49 154.94) (xy 105.41 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a66a4fc4-23a1-41de-9b74-35bcbf7e3995")
 	)
 	(wire
 		(pts
@@ -2413,6 +2511,16 @@
 	)
 	(wire
 		(pts
+			(xy 110.49 156.21) (xy 110.49 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d199bd5a-a638-4d34-a52c-71d48896939b")
+	)
+	(wire
+		(pts
 			(xy 54.61 83.82) (xy 60.96 83.82)
 		)
 		(stroke
@@ -2420,6 +2528,16 @@
 			(type default)
 		)
 		(uuid "db6a645a-f681-4adc-868f-246e42ceaa38")
+	)
+	(wire
+		(pts
+			(xy 116.84 125.73) (xy 116.84 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc807afc-8566-4877-a21a-16c872de8815")
 	)
 	(wire
 		(pts
@@ -2443,7 +2561,7 @@
 	)
 	(wire
 		(pts
-			(xy 105.41 132.08) (xy 111.76 132.08)
+			(xy 105.41 132.08) (xy 116.84 132.08)
 		)
 		(stroke
 			(width 0)
@@ -2473,6 +2591,16 @@
 	)
 	(wire
 		(pts
+			(xy 107.95 124.46) (xy 107.95 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f692b300-fc9f-4684-90c0-bdfc6b60cb63")
+	)
+	(wire
+		(pts
 			(xy 105.41 101.6) (xy 101.6 101.6)
 		)
 		(stroke
@@ -2480,16 +2608,6 @@
 			(type default)
 		)
 		(uuid "f836c672-88cb-4ce4-bf1d-4f41e9676e12")
-	)
-	(wire
-		(pts
-			(xy 36.83 36.83) (xy 36.83 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fac688c6-cc20-42ca-aafb-13635c9ebd2a")
 	)
 	(label "SCL"
 		(at 198.12 97.79 0)
@@ -2619,7 +2737,7 @@
 	)
 	(global_label "SDA"
 		(shape bidirectional)
-		(at 111.76 132.08 0)
+		(at 119.38 132.08 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2629,7 +2747,7 @@
 		)
 		(uuid "26b28d35-e6c2-4cd1-8332-1cd3ed48f5d9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.4246 132.08 0)
+			(at 127.0446 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2667,7 +2785,7 @@
 	)
 	(global_label "SCL"
 		(shape bidirectional)
-		(at 111.76 129.54 0)
+		(at 119.38 129.54 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2677,7 +2795,7 @@
 		)
 		(uuid "304e7977-1a2b-4fe4-9592-94148047814d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.3641 129.54 0)
+			(at 126.9841 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2978,84 +3096,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 104.14 74.93 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "0d1a1530-6a44-47c5-9330-4506a0cfe264")
-		(property "Reference" "#PWR013"
-			(at 104.14 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3D_IN"
-			(at 100.33 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 104.14 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 104.14 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 104.14 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4be294bd-b2f2-4590-90c0-0d5f29b17c07")
-		)
-		(instances
-			(project "OpenLentic Rev1"
-				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "#PWR013")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 242.57 109.22 0)
 		(unit 1)
@@ -3067,7 +3107,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "272ce154-2911-4508-953e-8e3d9de888a6")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR053"
 			(at 242.57 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -3127,7 +3167,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "#PWR09")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -3135,7 +3175,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 121.92 128.27 0)
+		(at 132.08 128.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3144,8 +3184,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3048d5e6-01ab-429e-807a-89e658ff36fa")
-		(property "Reference" "#PWR07"
-			(at 121.92 134.62 0)
+		(property "Reference" "#PWR051"
+			(at 132.08 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3156,7 +3196,7 @@
 			)
 		)
 		(property "Value" "DGND"
-			(at 125.476 128.524 0)
+			(at 135.636 128.524 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3166,7 +3206,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 121.92 128.27 0)
+			(at 132.08 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3177,7 +3217,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 121.92 128.27 0)
+			(at 132.08 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3188,7 +3228,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 121.92 128.27 0)
+			(at 132.08 128.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3204,7 +3244,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "#PWR07")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -3222,7 +3262,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3570b571-5995-469d-a8dd-107bfa3ef159")
-		(property "Reference" "U3"
+		(property "Reference" "U12"
 			(at 223.52 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3389,7 +3429,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "U3")
+					(reference "U12")
 					(unit 1)
 				)
 			)
@@ -3406,7 +3446,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "55e6ab0c-c381-483a-9cc9-3e87ca0edb1b")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR049"
 			(at 105.41 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -3466,7 +3506,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "#PWR06")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -3474,7 +3514,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 36.83 36.83 0)
+		(at 104.14 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3482,10 +3522,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5ea2f533-6df2-4e36-8942-3635e6008e09")
-		(property "Reference" "#PWR04"
-			(at 36.83 40.64 0)
+		(uuid "6943ade8-61a5-460e-b7cc-99da550ad7e8")
+		(property "Reference" "#PWR048"
+			(at 104.14 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3495,18 +3534,19 @@
 				)
 			)
 		)
-		(property "Value" "+3V3D_IN"
-			(at 36.83 31.75 0)
+		(property "Value" "+3V3D"
+			(at 100.33 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 36.83 36.83 0)
+			(at 104.14 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3517,7 +3557,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 36.83 36.83 0)
+			(at 104.14 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3528,7 +3568,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 36.83 36.83 0)
+			(at 104.14 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3539,12 +3579,89 @@
 			)
 		)
 		(pin "1"
-			(uuid "5befe4f5-535b-4d4d-b923-1e9604bd6887")
+			(uuid "82e30c88-f81c-4699-9647-056ddf44fa84")
 		)
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "#PWR04")
+					(reference "#PWR048")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 110.49 156.21 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7d9973d3-8e57-404b-a861-5a1497f31d84")
+		(property "Reference" "#PWR050"
+			(at 110.49 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DGND"
+			(at 110.744 160.528 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 110.49 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 110.49 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 110.49 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1c228016-ec12-47f2-a9ae-e431c84592f0")
+		)
+		(instances
+			(project "OpenLentic Rev1"
+				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -3562,7 +3679,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a6ad8c60-dfdd-4213-9382-f297db689f07")
-		(property "Reference" "U4"
+		(property "Reference" "U11"
 			(at 82.55 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3714,7 +3831,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "U4")
+					(reference "U11")
 					(unit 1)
 				)
 			)
@@ -3731,7 +3848,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2ed450a-3dd6-4ac0-beef-641afe492bc0")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR047"
 			(at 53.34 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -3792,7 +3909,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "#PWR057")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -3810,7 +3927,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "c771a231-27f2-443a-9e1c-0d2a2e4e4ca8")
-		(property "Reference" "U13"
+		(property "Reference" "U10"
 			(at 81.28 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4090,7 +4207,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "U13")
+					(reference "U10")
 					(unit 1)
 				)
 			)
@@ -4098,7 +4215,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 27.94 60.96 0)
+		(at 113.03 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4107,8 +4224,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ddedd104-310a-438c-9e6f-3d85d61469ee")
-		(property "Reference" "R14"
-			(at 22.352 60.96 0)
+		(property "Reference" "R9"
+			(at 107.95 121.158 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4119,7 +4236,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 27.94 63.5 90)
+			(at 113.03 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4130,7 +4247,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 26.162 60.96 90)
+			(at 111.252 121.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4141,7 +4258,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 27.94 60.96 0)
+			(at 113.03 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4152,7 +4269,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 27.94 60.96 0)
+			(at 113.03 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4171,7 +4288,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "R14")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -4179,7 +4296,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 35.56 60.96 0)
+		(at 116.84 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4188,8 +4305,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ed05ca6c-ac0a-4be9-89b9-ff852922a364")
-		(property "Reference" "R15"
-			(at 29.972 60.96 0)
+		(property "Reference" "R10"
+			(at 118.618 121.412 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4200,7 +4317,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 35.56 63.5 90)
+			(at 116.84 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4211,7 +4328,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 33.782 60.96 90)
+			(at 115.062 121.92 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4222,7 +4339,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 60.96 0)
+			(at 116.84 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4233,7 +4350,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 35.56 60.96 0)
+			(at 116.84 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4252,7 +4369,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "R15")
+					(reference "R10")
 					(unit 1)
 				)
 			)
@@ -4270,7 +4387,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f3859d74-aa9d-4bb8-8ffb-101ef1421b25")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR052"
 			(at 242.57 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -4331,7 +4448,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "#PWR03")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -4348,7 +4465,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fb69ab16-34a6-4a0b-bcc0-5fe931e595f5")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR046"
 			(at 53.34 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -4408,7 +4525,7 @@
 		(instances
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b393e0b1-5149-46a8-b320-fccd146cbc02"
-					(reference "#PWR05")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)

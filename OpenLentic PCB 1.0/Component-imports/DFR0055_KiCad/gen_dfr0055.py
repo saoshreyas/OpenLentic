@@ -19,7 +19,7 @@ LIB = "DFR0055"
 FP = "DFRobot_DFR0055_Standoff_PH-Socket"
 SYM = "DFRobot_DFR0055_Terminal_Adapter"
 MOD3D = "${KIPRJMOD}/DFR0055_KiCad/DFR0055.3dshapes/DFRobot_DFR0055.step"
-PH3D = "${KIPRJMOD}/DFR0055_KiCad/DFR0055.3dshapes/JST_PH_B3B-PH-K_simple.step"
+PH3D = "${KIPRJMOD}/DFR0055_KiCad/DFR0055.3dshapes/PinHeader_1x03_P2.54mm_Vertical_simple.step"
 
 W, H = 34.0, 22.0
 CX, CY = W / 2, H / 2
@@ -34,9 +34,10 @@ GRAV = (26.4, 5.6, 34.6, 16.0)              # module's PH2.0 side-entry housing 
 GRAV_Y = {"-": 8.8, "+": 10.8, "D": 12.8}
 JMP = [(16.1, 17.7), (19.1, 17.7)]          # pull-up / pull-down 2-pin headers (top pin), 2.54 pitch down
 
-PH_X = 38.0                                 # carrier socket column, 4 mm beyond the right edge
-PH_PITCH = 2.0
-PH_Y1 = GRAV_Y["D"]                         # pin 1 = D, then +, -
+PH_X = 40.0                                 # carrier 2.54 mm header column, 6 mm beyond the module edge
+PH_PITCH = 2.54
+HDR_N = 3
+PH_Y1 = GRAV_Y["+"] + 2.54   # pin 1 = D; header centred on the module connector
 
 def K(x, y):
     return (round(x - CX, 4), round(y - CY, 4))
@@ -73,7 +74,7 @@ def text(t, x, y, layer, size=1.0, rot=0, just=""):
 def footprint():
     o = [f'(footprint "{FP}" (version 20211014) (generator pcbnew)', '  (layer "F.Cu")',
          '  (descr "DFRobot DFR0055 Gravity Terminal Sensor Adapter V2 (KIT0021 DS18B20 kit), 34x22mm, on 2x M3 standoffs. '
-         'Carrier side: JST PH 2.0 3-pin vertical socket (B3B-PH-K) for the Gravity cable, pin 1 = D. '
+         'Carrier side: 2.54 mm 1x3 male pin header (6 mm from the module edge) for the Gravity cable, pin 1 = D. '
          'Hole/connector positions measured from DFRobot photo (+/-0.3mm). https://wiki.dfrobot.com/dfr0055/")',
          '  (tags "DFRobot DFR0055 KIT0021 DS18B20 terminal adapter Gravity")',
          '  (attr through_hole)',
@@ -93,21 +94,21 @@ def footprint():
     for x, y in HOLES:
         c = K(x, y)
         o.append(f'  (fp_circle (center {f(c[0])} {f(c[1])}) (end {f(c[0] + 3.0)} {f(c[1])}) (layer "F.Fab") (width 0.1) (fill none))')
-    o.append(rect(PH_X - 1.81, PH_Y1 + 2.06, PH_X + 2.91, PH_Y1 - 6.06, "F.Fab", 0.1))
+    o.append(rect(PH_X - 1.27, PH_Y1 + 1.27, PH_X + 1.27, PH_Y1 - (HDR_N - 1) * PH_PITCH - 1.27, "F.Fab", 0.1))
     # silk
     g = 0.15
     o += rounded_rect(-g, -g, W + g, H + g, R_CORNER + g, "F.SilkS", 0.12)
     o.append(text("DFR0055", 20.0, 8.0, "F.SilkS", 0.8))
-    o.append(rect(PH_X - 1.92, PH_Y1 + 2.17, PH_X + 3.02, PH_Y1 - 6.17, "F.SilkS", 0.12))
+    o.append(rect(PH_X - 1.33, PH_Y1 + 1.33, PH_X + 1.33, PH_Y1 - (HDR_N - 1) * PH_PITCH - 1.33, "F.SilkS", 0.12))
     for i, lab in enumerate(["D", "+", "-"]):
-        o.append(text(lab, PH_X + 3.6, PH_Y1 - i * PH_PITCH, "F.SilkS", 0.7, 0, "left"))
-    p = K(PH_X - 2.4, PH_Y1)
+        o.append(text(lab, PH_X + 2.0, PH_Y1 - i * PH_PITCH, "F.SilkS", 0.7, 0, "left"))
+    p = K(PH_X - 1.9, PH_Y1)
     o.append(f'  (fp_poly (pts (xy {f(p[0])} {f(p[1])}) (xy {f(p[0] - 0.8)} {f(p[1] - 0.5)}) (xy {f(p[0] - 0.8)} {f(p[1] + 0.5)}) (xy {f(p[0])} {f(p[1])})) (layer "F.SilkS") (width 0.12) (fill solid))')
     # courtyard: module (+ socket overhang) and carrier socket
     c = 0.25
     Rm = max(W, GRAV[2]) + c
-    Rph = PH_X + 2.91 + c
-    py0, py1 = PH_Y1 - 6.06 - c, PH_Y1 + 2.06 + c
+    Rph = PH_X + 1.27 + c
+    py0, py1 = PH_Y1 - (HDR_N - 1) * PH_PITCH - 1.27 - c, PH_Y1 + 1.27 + c
     poly = [(-c, -c), (W + c, -c), (W + c, GRAV[1] - c), (Rm, GRAV[1] - c), (Rm, py0), (Rph, py0), (Rph, py1),
             (Rm, py1), (Rm, GRAV[3] + c), (W + c, GRAV[3] + c), (W + c, H + c), (-c, H + c)]
     poly = [K(round(x, 2), round(y, 2)) for x, y in poly]
@@ -116,8 +117,8 @@ def footprint():
     # pads
     for i in range(3):
         P = K(PH_X, PH_Y1 - i * PH_PITCH)
-        shape = "roundrect (roundrect_rratio 0.208333)" if i == 0 else "oval"
-        o.append(f'  (pad "{i + 1}" thru_hole {shape} (at {f(P[0])} {f(P[1])}) (size 1.75 1.2) (drill 0.75) (layers *.Cu *.Mask))')
+        shape = "rect" if i == 0 else "oval"
+        o.append(f'  (pad "{i + 1}" thru_hole {shape} (at {f(P[0])} {f(P[1])}) (size 1.7 1.7) (drill 1) (layers *.Cu *.Mask))')
     for x, y in HOLES:
         P = K(x, y)
         o.append(f'  (pad "" np_thru_hole circle (at {f(P[0])} {f(P[1])}) (size 3.2 3.2) (drill 3.2) (layers *.Cu *.Mask))')
@@ -192,16 +193,16 @@ def module_step(path):
     a.add(pins, name="tht_pins", color=cq.Color(0.8, 0.8, 0.8))
     a.save(path, exportType="STEP")
 
-def ph_socket_step(path):
-    n = 3
-    body = cq.Workplane("XY").box(4.72, 2.0 * (n - 1) + 4.12, 6.0, centered=False).translate((-1.81, -2.06, 0))
-    body = body.cut(cq.Workplane("XY").box(3.6, 2.0 * (n - 1) + 3.0, 5.0, centered=False).translate((-1.25, -1.5, 1.0)))
+def header_step(path):
+    """Simple 2.54 mm 1xN male header: origin = pin 1, pins along +Y, plastic 2.5 mm, pins 3 mm below / 6 mm above it."""
+    n = HDR_N
+    body = cq.Workplane("XY").box(2.54, 2.54 * n, 2.5, centered=False).translate((-1.27, -1.27, 0))
     pins = None
     for i in range(n):
-        p = cq.Workplane("XY").box(0.64, 0.64, 9.4, centered=(True, True, False)).translate((0, 2.0 * i, -3.4))
+        p = cq.Workplane("XY").box(0.64, 0.64, 11.5, centered=(True, True, False)).translate((0, 2.54 * i, -3.0))
         pins = p if pins is None else pins.union(p)
-    a = cq.Assembly(name="JST_PH_B3B-PH-K_simple")
-    a.add(body, name="housing", color=cq.Color(0.95, 0.93, 0.85))
+    a = cq.Assembly(name="PinHeader_1x%02d_P2.54mm_Vertical_simple" % n)
+    a.add(body, name="plastic", color=cq.Color(0.1, 0.1, 0.1))
     a.add(pins, name="pins", color=cq.Color(0.85, 0.75, 0.4))
     a.save(path, exportType="STEP")
 
@@ -210,5 +211,5 @@ os.makedirs(os.path.join(OUT, f"{LIB}.3dshapes"), exist_ok=True)
 open(os.path.join(OUT, f"{LIB}.pretty", f"{FP}.kicad_mod"), "w").write(footprint())
 open(os.path.join(OUT, f"{LIB}.kicad_sym"), "w").write(symbol())
 module_step(os.path.join(OUT, f"{LIB}.3dshapes", "DFRobot_DFR0055.step"))
-ph_socket_step(os.path.join(OUT, f"{LIB}.3dshapes", "JST_PH_B3B-PH-K_simple.step"))
+header_step(os.path.join(OUT, f"{LIB}.3dshapes", "PinHeader_1x03_P2.54mm_Vertical_simple.step"))
 print("done")

@@ -9,9 +9,9 @@ Geometry comes from DFRobot's vector layout `SEN0244_analog-tds-sensor_layout_V1
 - `SEN0244.pretty/DFRobot_SEN0244_TDS_Standoff_PH-Socket.kicad_mod` – footprint for mounting on standoffs.
   - The origin is at the centre of the board, in top view. The probe socket (XH2.54-2P, side entry) is on the left edge, and the Gravity PH2.0-3P connector is on the right edge.
   - There are 4 × 3.2 mm NPTH holes for M3 standoffs, 35 × 25 mm apart.
-  - Pads 1–3 are a JST PH 2.0 vertical socket (B3B-PH-K), 4 mm outside the right edge and lined up with the module's connector. Pin 1 = A, 2 = +, 3 = −, so a straight Gravity cable connects pin 1 to pin 1.
+  - Pads 1–3 are a 2.54 mm 1×3 male pin header (1.7 mm pads, 1.0 mm drill). Its pin column sits 6 mm outside the right edge, centred on the module's connector. Pin 1 = A, 2 = +, 3 = −. Use a Gravity PH2.0-to-Dupont (female) cable and match the wire order to these pins. The footprint keeps its original name (`..._PH-Socket`) so symbols you've already placed stay linked.
   - The probe plug enters from the left edge. The fab layer marks about 12 mm of room for the plug and the cable bend; the courtyard doesn't include it.
-- `SEN0244.3dshapes/` – a simplified board model with both connectors, sitting on 6 mm standoffs (Offset Z = 6), plus the PH socket.
+- `SEN0244.3dshapes/` – a simplified board model with both connectors, sitting on 6 mm standoffs (Offset Z = 6), plus the 2.54 mm header.
 
 ## Notes for the buoy
 - The board drives the probe with AC (CD4060 oscillator, ±3 V charge pump), so it doesn't polarise the electrodes. It is **not isolated**, though.

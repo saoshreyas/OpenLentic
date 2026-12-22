@@ -9,9 +9,9 @@ Its geometry comes from DFRobot's `SEN0169-V2_analog-ph-sensor-v2-pro_layout_V1.
 - `SEN0169-V2.pretty/DFRobot_SEN0169-V2_pH_Standoff_PH-Socket.kicad_mod` – footprint for mounting on standoffs.
   - The origin is at the centre of the board, in top view, with the BNC on the left and the Gravity connector on the right.
   - There are 4 × 3.2 mm NPTH holes for M3 standoffs, 35 × 25 mm apart and 3.5 mm in from each edge.
-  - Pads 1–3 are a JST PH 2.0 vertical socket (B3B-PH-K), 4 mm outside the right edge and lined up with the module's connector. Pin 1 = A, 2 = +, 3 = −, so a straight Gravity 3-pin cable connects pin 1 to pin 1.
+  - Pads 1–3 are a 2.54 mm 1×3 male pin header (1.7 mm pads, 1.0 mm drill). Its pin column sits 6 mm outside the right edge, centred on the module's connector. Pin 1 = A, 2 = +, 3 = −. Use a Gravity PH2.0-to-Dupont (female) cable and match the wire order to these pins. The footprint keeps its original name (`..._PH-Socket`) so symbols you've already placed stay linked.
   - **The BNC sticks out 21.2 mm past the left edge**, at a height of 13.8 mm. The courtyard includes it. The probe's BNC plug adds about another 25 mm, plus room to bend the cable. That extra space is marked on F.Fab only, so leave it clear at the edge of your board or enclosure.
-- `SEN0169-V2.3dshapes/` – a simplified model of the board with the BNC, sitting on 6 mm standoffs (Offset Z = 6), plus the PH socket.
+- `SEN0169-V2.3dshapes/` – a simplified model of the board with the BNC, sitting on 6 mm standoffs (Offset Z = 6), plus the 2.54 mm header.
 
 ## Notes
 - Gravity pin order on the module's silkscreen, from bottom to top: A, +, −.

@@ -7,7 +7,7 @@ The geometry comes from DFRobot's dimension drawing (`DFR0845_..._dimension_V1.0
 - `DFR0845.kicad_sym` – symbol `DFRobot_DFR0845`, with 10 pins and a dashed line marking the isolation barrier
 - `DFR0845.pretty/DFRobot_DFR0845_Standoff_PH-Socket.kicad_mod` – footprint
 - `DFR0845.3dshapes/DFRobot_DFR0845.step` – simplified module model (board, terminals, DC-DC, UART connector, switch, bottom-side U1)
-- `DFR0845.3dshapes/JST_PH_B4B-PH-K_simple.step` – simplified model of the carrier's PH socket
+- `DFR0845.3dshapes/PinHeader_1x04_P2.54mm_Vertical_simple.step` – simplified model of the carrier's 2.54 mm header
 
 ## Install
 1. Copy the `DFR0845_KiCad` folder into your project folder. The 3D paths use `${KIPRJMOD}/DFR0845_KiCad/...`.
@@ -16,7 +16,7 @@ The geometry comes from DFRobot's dimension drawing (`DFR0845_..._dimension_V1.0
 ## Footprint (standoff mount)
 - The origin is at the centre of the module, in top view, with the screw terminals on the left and the UART connector on the right.
 - There are 4 × 3.2 mm NPTH holes for M3 standoffs, 30 × 40 mm apart, each 3.5 mm in from the edges. The board is 37 × 47 mm with 3.5 mm corner radii.
-- **Pads 1–4** are a JST PH 2.0 vertical socket (B4B-PH-K). It sits 4 mm outside the module's UART edge, in line with the module's connector rows, so the Gravity 4-pin cable runs straight across. Pad 1 = T, 2 = R, 3 = GND, 4 = VCC. This assumes a straight-through cable, with pin 1 connected to pin 1, like DFRobot's Gravity cable.
+- **Pads 1–4** are a 2.54 mm 1×4 male pin header (1.7 mm pads, 1.0 mm drill). Its pin column sits 6 mm outside the module's UART edge, centred on the module's connector. Pad 1 = T, 2 = R, 3 = GND, 4 = VCC. Use a Gravity PH2.0-to-Dupont (female) cable and match the wire order to these pins. The footprint keeps its original name (`..._PH-Socket`) so symbols you've already placed stay linked.
 - **Pads 5–10** are wire pads (2.0 mm pad, 1.0 mm drill, for 22–24 AWG), placed in front of each screw-terminal wire entry. From top to bottom they are RS485 12V, GND_ISO, A, B, 12V-IN, GND_ISO. If your field cable goes straight into the module's terminals, put no-connect flags on symbol pins 5–10 and leave these pads unused.
 - The 3D model sits on 6 mm standoffs (Offset Z = 6 mm). The bottom side carries U1, which is about 2.7 mm tall, and the through-hole pin stubs, so don't go below about 5 mm. To change the height, open Footprint Properties → 3D Models.
 
