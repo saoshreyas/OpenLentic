@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "OpenLentic") (type "KiCad") (uri "${KIPRJMOD}/OpenLentic.kicad_sym") (options "") (descr "Corrected and added parts for Rev1"))
+)

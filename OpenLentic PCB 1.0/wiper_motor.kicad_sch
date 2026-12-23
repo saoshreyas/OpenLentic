@@ -1577,7 +1577,7 @@
 		)
 		(uuid "47f4a5b8-0c99-4cc8-a844-dc257c5c6386")
 	)
-	(label "DRV_IN2"
+	(label "DRV_IN1"
 		(at 175.26 104.14 0)
 		(effects
 			(font
@@ -1587,7 +1587,7 @@
 		)
 		(uuid "570672ec-ae8e-4e25-bb87-c1ebe4ff0d83")
 	)
-	(label "DRV_IN1"
+	(label "DRV_IN2"
 		(at 175.26 101.6 0)
 		(effects
 			(font
@@ -2136,7 +2136,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "200m"
+		(property "Value" "390m"
 			(at 113.03 101.346 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2147,7 +2147,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 114.808 104.14 90)
 			(hide yes)
 			(show_name no)
@@ -2169,7 +2169,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "0.39R 1% 1206, 0.5W or higher. Limits motor to about 0.5A"
 			(at 113.03 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -2217,7 +2217,7 @@
 				)
 			)
 		)
-		(property "Value" "+BATT"
+		(property "Value" "+BATT_IN"
 			(at 170.688 92.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2431,5 +2431,284 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 120.65 104.14) (xy 120.65 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6ccc438-8f30-515e-bd61-c8ce86c63a56")
+	)
+	(global_label "DRV_FAULT"
+		(shape output)
+		(at 120.65 107.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c13c1fbc-30fa-5607-a278-68a464cf1a9b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 120.65 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 205.74 97.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2fe361e8-5de6-5e03-a476-afe75566d73f")
+		(property "Reference" "C25"
+			(at 208.28 96.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 208.28 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 205.74 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3a098355-f159-519d-af74-8dfbfd5364ad")
+		)
+		(pin "2"
+			(uuid "b40fe857-1d88-552d-b409-d21abd18b026")
+		)
+		(instances
+			(project "OpenLentic Rev1"
+				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b3ce8a51-4569-4847-9613-dbca6851bf62"
+					(reference "C25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 205.74 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b0bafea0-12ba-5d62-a928-8f25f816ac61")
+		(property "Reference" "#PWR131"
+			(at 205.74 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+BATT_IN"
+			(at 205.74 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "39f6d74f-cbe8-578f-8279-8c5214ca12b7")
+		)
+		(instances
+			(project "OpenLentic Rev1"
+				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b3ce8a51-4569-4847-9613-dbca6851bf62"
+					(reference "#PWR131")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 205.74 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5b44905c-6a1b-5bca-8f6a-3634f78b7ced")
+		(property "Reference" "#PWR132"
+			(at 205.74 107.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DGND"
+			(at 205.74 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 205.74 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 205.74 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 205.74 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c299a399-ac7a-592a-85c5-9f2fb99276bc")
+		)
+		(instances
+			(project "OpenLentic Rev1"
+				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/b3ce8a51-4569-4847-9613-dbca6851bf62"
+					(reference "#PWR132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "Wiper motor: N20 gearmotor (3-6V type) on J1, driven from the 1S battery.\nBoth bridges in parallel: IN1 = AIN1+BIN1, IN2 = AIN2+BIN2.\nCurrent limit = 0.2V / R11 = about 0.5A. Raise it only if the wiper stalls.\nPlace C25 next to VM (pin 12)."
+		(exclude_from_sim no)
+		(at 83.82 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "0968be3a-a9dd-556f-bebb-db7818e83762")
 	)
 )
