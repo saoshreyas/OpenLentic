@@ -662,7 +662,7 @@
         "uuid": "a5d89f73-af6b-4d99-a694-f5955b6b0fed"
       }
     ],
-    "used_designators": "#PWR1-61,3V3D1,3V3D_IN1,BT1,L1,C1-18,J1,R1-15,U1-13",
+    "used_designators": "#PWR1-61,3V3D1,3V3D_IN1,BT1,L1,C1-18,J1,R1-15,U1-14",
     "variants": []
   },
   "sheets": [
@@ -681,6 +681,10 @@
     [
       "b393e0b1-5149-46a8-b320-fccd146cbc02",
       "Digital Telem"
+    ],
+    [
+      "b3ce8a51-4569-4847-9613-dbca6851bf62",
+      "Wiper Motor"
     ]
   ],
   "text_variables": {},

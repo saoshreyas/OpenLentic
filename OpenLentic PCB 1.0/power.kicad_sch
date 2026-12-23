@@ -2029,6 +2029,208 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "RA11131121:RA11131121"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at 20.32 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Value" "RA11131121"
+				(at 20.32 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Footprint" "SMT_1131121_EWI"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Datasheet" "RA11131121"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "RA11131121"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SMT_1131121_EWI"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RA11131121_0_1"
+				(polyline
+					(pts
+						(xy 7.62 5.08) (xy 7.62 -7.62)
+					)
+					(stroke
+						(width 0.127)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.62 -7.62) (xy 33.02 -7.62)
+					)
+					(stroke
+						(width 0.127)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 33.02 5.08) (xy 7.62 5.08)
+					)
+					(stroke
+						(width 0.127)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 33.02 -7.62) (xy 33.02 5.08)
+					)
+					(stroke
+						(width 0.127)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin unspecified line
+					(at 0 0 0)
+					(length 7.62)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 40.64 -2.54 180)
+					(length 7.62)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin unspecified line
+					(at 40.64 0 180)
+					(length 7.62)
+					(name "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "RC0603JR_070RL:RC0603JR-070RL"
 			(body_styles demorgan)
 			(pin_names
@@ -2957,7 +3159,7 @@
 	)
 	(text "Solar Battery Charger"
 		(exclude_from_sim no)
-		(at 61.468 47.244 0)
+		(at 54.102 48.514 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3092,7 +3294,7 @@
 		(uuid "af9d4a34-8a74-4183-ac35-c6f7a6743a92")
 	)
 	(junction
-		(at 91.44 81.28)
+		(at 55.88 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b726c457-a91a-4a28-b2a3-ecf6b4e561ea")
@@ -3152,38 +3354,42 @@
 		(uuid "f9a07620-4100-4741-822d-d88ae86a0fb0")
 	)
 	(junction
-		(at 91.44 78.74)
+		(at 55.88 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f9f7bc58-2475-42f4-a80e-8a285e142cfa")
 	)
 	(no_connect
-		(at 83.82 68.58)
+		(at 48.26 68.58)
 		(uuid "0708eedb-3e8a-4222-b8dc-4d4d393ad961")
 	)
 	(no_connect
-		(at 83.82 66.04)
+		(at 48.26 66.04)
 		(uuid "140fdc29-5062-4b2d-a226-e5435aa4d81a")
 	)
 	(no_connect
-		(at 58.42 76.2)
+		(at 22.86 76.2)
 		(uuid "2cb74fbf-ad10-4c89-bad7-676cc8d8ac1c")
 	)
 	(no_connect
-		(at 58.42 73.66)
+		(at 22.86 73.66)
 		(uuid "4f7c58f1-4ff8-4a27-b61e-90d16bef37b5")
 	)
 	(no_connect
-		(at 58.42 60.96)
+		(at 22.86 60.96)
 		(uuid "53461630-f59a-499e-b0c9-52c46e225ee8")
 	)
 	(no_connect
-		(at 58.42 71.12)
+		(at 22.86 71.12)
 		(uuid "69930fd5-5973-4911-91d9-ae0c50d4f7cb")
 	)
 	(no_connect
-		(at 58.42 66.04)
+		(at 22.86 66.04)
 		(uuid "70baff03-76cd-4879-a3c9-0b642504e91a")
+	)
+	(no_connect
+		(at 95.25 60.96)
+		(uuid "9c6f07d2-f970-49ff-9396-dcfdf9a3895a")
 	)
 	(wire
 		(pts
@@ -3194,6 +3400,16 @@
 			(type default)
 		)
 		(uuid "0039ac94-1dac-4d2a-abc2-a314a0e58707")
+	)
+	(wire
+		(pts
+			(xy 101.6 60.96) (xy 101.6 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "015220a3-1778-4292-b191-3278e3a463ed")
 	)
 	(wire
 		(pts
@@ -3387,16 +3603,6 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 59.69) (xy 88.9 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2d867f8f-18b7-490b-beb3-c359228835d3")
-	)
-	(wire
-		(pts
 			(xy 133.35 149.86) (xy 140.97 149.86)
 		)
 		(stroke
@@ -3527,7 +3733,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 81.28) (xy 91.44 81.28)
+			(xy 48.26 81.28) (xy 55.88 81.28)
 		)
 		(stroke
 			(width 0)
@@ -3767,7 +3973,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 76.2) (xy 91.44 78.74)
+			(xy 55.88 76.2) (xy 55.88 78.74)
 		)
 		(stroke
 			(width 0)
@@ -4077,6 +4283,16 @@
 	)
 	(wire
 		(pts
+			(xy 48.26 60.96) (xy 54.61 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afb90d52-b680-4fae-ae24-5dd67f35447b")
+	)
+	(wire
+		(pts
 			(xy 129.54 144.78) (xy 130.81 144.78)
 		)
 		(stroke
@@ -4147,7 +4363,17 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 76.2) (xy 91.44 76.2)
+			(xy 101.6 63.5) (xy 95.25 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0415396-3056-40b4-9fd1-66df0567e355")
+	)
+	(wire
+		(pts
+			(xy 48.26 76.2) (xy 55.88 76.2)
 		)
 		(stroke
 			(width 0)
@@ -4257,16 +4483,6 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 60.96) (xy 83.82 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ddb07725-003a-4d7c-a268-43ce48d4baa3")
-	)
-	(wire
-		(pts
 			(xy 176.53 67.31) (xy 173.99 67.31)
 		)
 		(stroke
@@ -4317,7 +4533,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 78.74) (xy 91.44 78.74)
+			(xy 48.26 78.74) (xy 55.88 78.74)
 		)
 		(stroke
 			(width 0)
@@ -4417,7 +4633,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 78.74) (xy 91.44 81.28)
+			(xy 55.88 78.74) (xy 55.88 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4904,7 +5120,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100uF 6.3V"
+		(property "Value" "100uF"
 			(at 157.48 134.874 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5118,6 +5334,91 @@
 			(project "OpenLentic Rev1"
 				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/8b4c8105-7e21-4440-a168-87d093f3bc4f"
 					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RA11131121:RA11131121")
+		(at 54.61 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1467b65c-7902-47f3-b7b1-8f67d75494c7")
+		(property "Reference" "U13"
+			(at 74.93 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Value" "RA11131121"
+			(at 74.93 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+			)
+		)
+		(property "Footprint" "RA11131121:SMT_1131121_EWI"
+			(at 54.61 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "RA11131121"
+			(at 54.61 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 54.61 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "9fe3fa72-afba-44fc-a94a-acc530eb3792")
+		)
+		(pin "1"
+			(uuid "5a9d223c-0919-43e6-92c8-43b4d27e2aa4")
+		)
+		(pin "3"
+			(uuid "123a1a29-dcf3-49af-97f4-321874929550")
+		)
+		(instances
+			(project "OpenLentic Rev1"
+				(path "/a5d89f73-af6b-4d99-a694-f5955b6b0fed/8b4c8105-7e21-4440-a168-87d093f3bc4f"
+					(reference "U13")
 					(unit 1)
 				)
 			)
@@ -6764,7 +7065,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 88.9 59.69 0)
+		(at 101.6 60.96 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6772,9 +7073,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "68aeccc5-46d1-4164-94a8-f9aada27c3e0")
+		(uuid "67aafb3d-3987-42a0-a3f5-6c8c279f78da")
 		(property "Reference" "#PWR05"
-			(at 88.9 63.5 0)
+			(at 101.6 64.77 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6785,7 +7086,7 @@
 			)
 		)
 		(property "Value" "+BATT_IN"
-			(at 85.598 55.88 0)
+			(at 98.298 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6796,7 +7097,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 88.9 59.69 0)
+			(at 101.6 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6807,7 +7108,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 88.9 59.69 0)
+			(at 101.6 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6818,7 +7119,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 88.9 59.69 0)
+			(at 101.6 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6829,7 +7130,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "cfdc5e57-3881-491d-b9dd-deea92b6a8e7")
+			(uuid "4c79c8ec-32c8-45a3-bfff-94a7a415cac4")
 		)
 		(instances
 			(project "OpenLentic Rev1"
@@ -7152,7 +7453,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 91.44 81.28 0)
+		(at 55.88 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7163,7 +7464,7 @@
 		(fields_autoplaced yes)
 		(uuid "870ba171-0cfe-4324-866b-3e657aaf9322")
 		(property "Reference" "#PWR06"
-			(at 91.44 87.63 0)
+			(at 55.88 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7174,7 +7475,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 91.44 86.36 0)
+			(at 55.88 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7184,7 +7485,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 91.44 81.28 0)
+			(at 55.88 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7195,7 +7496,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 81.28 0)
+			(at 55.88 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7206,7 +7507,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 91.44 81.28 0)
+			(at 55.88 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8647,7 +8948,7 @@
 	)
 	(symbol
 		(lib_id "Adafruit_4755:Adafruit_4755_bq24074_Charger")
-		(at 71.12 71.12 0)
+		(at 35.56 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8658,7 +8959,7 @@
 		(fields_autoplaced yes)
 		(uuid "c21fa1f7-e38f-43fa-9128-62b45733d1ef")
 		(property "Reference" "U2"
-			(at 71.12 53.34 0)
+			(at 35.56 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8668,7 +8969,7 @@
 			)
 		)
 		(property "Value" "Adafruit_4755"
-			(at 71.12 55.88 0)
+			(at 35.56 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8678,7 +8979,7 @@
 			)
 		)
 		(property "Footprint" "Adafruit_4755_KiCad:Adafruit_4755_bq24074_1x11_P2.54mm_MountingHoles"
-			(at 71.12 87.63 0)
+			(at 35.56 87.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8689,7 +8990,7 @@
 			)
 		)
 		(property "Datasheet" "https://learn.adafruit.com/adafruit-bq24074-universal-usb-dc-solar-charger-breakout"
-			(at 71.12 90.17 0)
+			(at 35.56 90.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8700,7 +9001,7 @@
 			)
 		)
 		(property "Description" "Adafruit 4755 universal USB/DC/solar 1-cell LiPo charger, bq24074, 0.5-1.5A, power-path OUT (<=4.4V). Pin numbers = Adafruit Eagle JP3."
-			(at 71.12 71.12 0)
+			(at 35.56 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
