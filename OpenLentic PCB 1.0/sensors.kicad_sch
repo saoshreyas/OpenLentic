@@ -1497,7 +1497,7 @@
 		)
 		(uuid "f3b10858-23cf-44b4-9a30-0e6fda199a78")
 	)
-	(global_label "UART_RX_DO"
+	(global_label "UART0_RX_DO"
 		(shape output)
 		(at 53.34 67.31 180)
 		(fields_autoplaced yes)
@@ -1509,7 +1509,7 @@
 		)
 		(uuid "25855cef-b873-4455-882f-f4cbfe61e597")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 38.6829 67.31 0)
+			(at 37.4734 67.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1545,7 +1545,7 @@
 			)
 		)
 	)
-	(global_label "UART_TX_TUR"
+	(global_label "UART1_TX_TUR"
 		(shape input)
 		(at 54.61 111.76 180)
 		(fields_autoplaced yes)
@@ -1557,7 +1557,7 @@
 		)
 		(uuid "690dcdf5-6754-4a21-9fa1-575ff64d68f6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 39.2877 111.76 0)
+			(at 38.0782 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1593,7 +1593,7 @@
 			)
 		)
 	)
-	(global_label "UART_RX_TUR"
+	(global_label "UART1_RX_TUR"
 		(shape output)
 		(at 54.61 109.22 180)
 		(fields_autoplaced yes)
@@ -1605,7 +1605,7 @@
 		)
 		(uuid "871414c9-429d-4378-812f-d2977ad6dfba")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 38.9853 109.22 0)
+			(at 37.7758 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1617,7 +1617,7 @@
 			)
 		)
 	)
-	(global_label "UART_TX_DO"
+	(global_label "UART0_TX_DO"
 		(shape input)
 		(at 53.34 69.85 180)
 		(fields_autoplaced yes)
@@ -1629,7 +1629,7 @@
 		)
 		(uuid "8d3d54a1-cac2-47df-a42d-18063fd716e2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 38.9853 69.85 0)
+			(at 37.7758 69.85 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1641,7 +1641,7 @@
 			)
 		)
 	)
-	(global_label "ADC_TDC"
+	(global_label "ADC_TDS"
 		(shape output)
 		(at 161.29 93.98 180)
 		(fields_autoplaced yes)
@@ -1653,7 +1653,7 @@
 		)
 		(uuid "b4bf528b-ed57-4b78-83f4-dbb7cbbc39f7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 150.201 93.98 0)
+			(at 150.2615 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
