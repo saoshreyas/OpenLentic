@@ -78,12 +78,12 @@
   (pad "" np_thru_hole circle (at -29.21 -27.94) (size 2.7 2.7) (drill 2.7) (layers *.Cu *.Mask))
   (pad "" np_thru_hole circle (at 3.81 -27.94) (size 2.7 2.7) (drill 2.7) (layers *.Cu *.Mask))
   (pad "" np_thru_hole circle (at 3.81 0) (size 2.7 2.7) (drill 2.7) (layers *.Cu *.Mask))
-  (model "${KIPRJMOD}/Adafruit_4755_KiCad/Adafruit_4755.3dshapes/Adafruit_4755_USB_Solar_Charger.step"
+  (model "${KIPRJMOD}/Component-imports/Adafruit_4755_KiCad/Adafruit_4755_KiCad/Adafruit_4755.3dshapes/Adafruit_4755_USB_Solar_Charger.step"
     (offset (xyz -31.75 -2.54 2.5))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))
   )
-  (model "${KIPRJMOD}/Adafruit_4755_KiCad/Adafruit_4755.3dshapes/PinHeader_1x11_P2.54mm_simple.step"
+  (model "${KIPRJMOD}/Component-imports/Adafruit_4755_KiCad/Adafruit_4755_KiCad/Adafruit_4755.3dshapes/PinHeader_1x11_P2.54mm_simple.step"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

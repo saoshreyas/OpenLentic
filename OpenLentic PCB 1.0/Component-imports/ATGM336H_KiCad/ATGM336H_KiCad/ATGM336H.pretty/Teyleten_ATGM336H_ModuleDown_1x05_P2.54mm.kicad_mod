@@ -29,7 +29,7 @@
   (pad "3" thru_hole circle (at 0 -5.08) (size 1.7 1.7) (drill 1) (layers *.Cu *.Mask))
   (pad "4" thru_hole circle (at 0 -7.62) (size 1.7 1.7) (drill 1) (layers *.Cu *.Mask))
   (pad "5" thru_hole circle (at 0 -10.16) (size 1.7 1.7) (drill 1) (layers *.Cu *.Mask))
-  (model "${KIPRJMOD}/ATGM336H_KiCad/ATGM336H.3dshapes/Teyleten_ATGM336H_ModuleDown_1x05_P2.54mm.step"
+  (model "${KIPRJMOD}/Component-imports/ATGM336H_KiCad/ATGM336H_KiCad/ATGM336H.3dshapes/Teyleten_ATGM336H_ModuleDown_1x05_P2.54mm.step"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

@@ -60,4 +60,9 @@
   (fp_line (start 0.3048 -2.5146) (end -0.3048 -2.5146) (layer F.SilkS) (width 0.1524))
   (fp_line (start -0.3048 -2.5146) (end -1.4224 -2.5146) (layer F.SilkS) (width 0.1524))
   (fp_arc (start 0.0 -2.5146) (end -0.3048 -2.5146) (angle -180.0) (layer F.SilkS) (width 0.1524))
+  (model "${KIPRJMOD}/Component-imports/LT1763CS8_3_3_PBF/LT1763CS8-3.3PBF.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz -90 0 0))
+  )
 )

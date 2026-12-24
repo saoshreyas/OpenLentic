@@ -40,4 +40,9 @@
   (fp_line (start 4.47 -10.4775) (end 4.47 -12.0) (layer F.Fab) (width 0.127))
   (fp_line (start 4.47 -12.0) (end -4.47 -12.0) (layer F.Fab) (width 0.127))
   (fp_line (start -4.47 -12.0) (end -4.47 -10.4775) (layer F.Fab) (width 0.127))
+  (model "${KIPRJMOD}/Component-imports/XIAO_ESP32_S3/113991114.STEP"
+    (offset (xyz 0 0 2.54))
+    (scale (xyz 1 1 1))
+    (rotate (xyz -90 0 0))
+  )
 )

@@ -59,12 +59,12 @@
   (pad "" np_thru_hole circle (at 17.5 -12.5) (size 3.2 3.2) (drill 3.2) (layers *.Cu *.Mask))
   (pad "" np_thru_hole circle (at -17.5 12.5) (size 3.2 3.2) (drill 3.2) (layers *.Cu *.Mask))
   (pad "" np_thru_hole circle (at 17.5 12.5) (size 3.2 3.2) (drill 3.2) (layers *.Cu *.Mask))
-  (model "${KIPRJMOD}/SEN0169-V2_KiCad/SEN0169-V2.3dshapes/DFRobot_SEN0169-V2_pH_Board.step"
+  (model "${KIPRJMOD}/Component-imports/SEN0169-V2_KiCad/SEN0169-V2.3dshapes/DFRobot_SEN0169-V2_pH_Board.step"
     (offset (xyz 0 0 6))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))
   )
-  (model "${KIPRJMOD}/SEN0169-V2_KiCad/SEN0169-V2.3dshapes/PinHeader_1x03_P2.54mm_Vertical_simple.step"
+  (model "${KIPRJMOD}/Component-imports/SEN0169-V2_KiCad/SEN0169-V2.3dshapes/PinHeader_1x03_P2.54mm_Vertical_simple.step"
     (offset (xyz 27 -2.54 0))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

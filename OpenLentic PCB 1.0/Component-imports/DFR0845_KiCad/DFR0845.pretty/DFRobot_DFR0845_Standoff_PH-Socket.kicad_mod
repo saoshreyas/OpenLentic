@@ -683,7 +683,7 @@
 		(uuid "42be2957-b72f-4334-8c93-415174730b5c")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/DFR0845_KiCad/DFR0845.3dshapes/DFRobot_DFR0845.step"
+	(model "${KIPRJMOD}/Component-imports/DFR0845_KiCad/DFR0845.3dshapes/DFRobot_DFR0845.step"
 		(offset
 			(xyz 0 0 6)
 		)
@@ -694,7 +694,7 @@
 			(xyz 0 0 0)
 		)
 	)
-	(model "${KIPRJMOD}/DFR0845_KiCad/DFR0845.3dshapes/PinHeader_1x04_P2.54mm_Vertical_simple.step"
+	(model "${KIPRJMOD}/Component-imports/DFR0845_KiCad/DFR0845.3dshapes/PinHeader_1x04_P2.54mm_Vertical_simple.step"
 		(offset
 			(xyz 24.5 -3.82 0)
 		)

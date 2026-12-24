@@ -115,7 +115,7 @@
   (pad "30" thru_hole oval (at 30.48 5.08) (size 1.7 1.7) (drill 1) (layers *.Cu *.Mask))
   (pad "31" thru_hole oval (at 30.48 2.54) (size 1.7 1.7) (drill 1) (layers *.Cu *.Mask))
   (pad "32" thru_hole oval (at 30.48 0) (size 1.7 1.7) (drill 1) (layers *.Cu *.Mask))
-  (model "${KIPRJMOD}/T-SIM7000G_KiCad/T-SIM7000G.3dshapes/LILYGO_T-SIM7000G.step"
+  (model "${KIPRJMOD}/Component-imports/T-SIM7000G_KiCad/T-SIM7000G_KiCad/T-SIM7000G.3dshapes/LILYGO_T-SIM7000G.step"
     (offset (xyz 31.5976 -103.251 16.2))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))

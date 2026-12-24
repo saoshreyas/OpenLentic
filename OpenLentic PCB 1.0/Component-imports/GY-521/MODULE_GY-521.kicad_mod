@@ -29,4 +29,9 @@
   (fp_line (start -8.1 10.4) (end 8.1 10.4) (layer F.CrtYd) (width 0.05))
   (fp_line (start 8.1 10.4) (end 8.1 -10.4) (layer F.CrtYd) (width 0.05))
   (fp_line (start 8.1 -10.4) (end -8.1 -10.4) (layer F.CrtYd) (width 0.05))
+  (model "${KIPRJMOD}/Component-imports/GY-521/GY-521.step"
+    (offset (xyz 0 0 2.54))
+    (scale (xyz 1 1 1))
+    (rotate (xyz -90 0 0))
+  )
 )
